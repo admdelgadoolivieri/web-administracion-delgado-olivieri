@@ -34,7 +34,8 @@ export function Reveal({ children, delay = 0, className = "" }) {
 
 /* Motion Primitives inspired: Sliding Pill Tabs using spring layoutId.
    Always a single row: if the options do not fit, the row scrolls sideways and
-   the active option is brought into view. */
+   the active option is brought into view. With the keyboard, Tab reaches the
+   active option and the arrows switch. Its panel needs id="panel-<tab id>". */
 export function SlidingTabs({ tabs, activeId, onChange, layoutId }) {
   const listRef = useRef(null);
 
@@ -49,12 +50,28 @@ export function SlidingTabs({ tabs, activeId, onChange, layoutId }) {
     });
   }, [activeId]);
 
+  const onKeyDown = (e) => {
+    const current = tabs.findIndex((t) => t.id === activeId);
+    const last = tabs.length - 1;
+    const next = {
+      ArrowRight: current === last ? 0 : current + 1,
+      ArrowLeft: current === 0 ? last : current - 1,
+      Home: 0,
+      End: last,
+    }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    onChange(tabs[next].id);
+    listRef.current.children[next].focus();
+  };
+
   return (
     <motion.div
       ref={listRef}
       layoutScroll
       className="sliding-tabs"
       role="tablist"
+      onKeyDown={onKeyDown}
     >
       {tabs.map((tab) => {
         const isActive = tab.id === activeId;
@@ -63,7 +80,10 @@ export function SlidingTabs({ tabs, activeId, onChange, layoutId }) {
             key={tab.id}
             type="button"
             role="tab"
+            id={`tab-${tab.id}`}
             aria-selected={isActive}
+            aria-controls={isActive ? `panel-${tab.id}` : undefined}
+            tabIndex={isActive ? 0 : -1}
             onClick={() => onChange(tab.id)}
             className={`sliding-tab ${isActive ? "is-active" : ""}`}
           >

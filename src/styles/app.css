@@ -44,7 +44,6 @@ body {
 img, svg { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 button { font-family: inherit; font-size: inherit; }
-.tabular { font-variant-numeric: tabular-nums; }
 
 .container {
   width: 100%;
@@ -71,8 +70,7 @@ button { font-family: inherit; font-size: inherit; }
 .sec--dark :focus-visible,
 .site-header :focus-visible,
 .hero-stage :focus-visible,
-.mobile-dock :focus-visible,
-.svg-hit:focus-visible {
+.mobile-dock :focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 3px;
 }
@@ -144,7 +142,7 @@ button { font-family: inherit; font-size: inherit; }
 
 .menu-toggle {
   display: none;
-  width: 40px; height: 40px;
+  width: 44px; height: 44px;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.24);
   color: #ffffff;
@@ -205,7 +203,8 @@ button { font-family: inherit; font-size: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 0;
+  min-height: 44px;
+  padding: 0;
   background: transparent;
   border: 0;
   color: #e4e4e7;
@@ -397,7 +396,6 @@ button { font-family: inherit; font-size: inherit; }
 }
 .step h3,
 .commitments h3,
-.report-head h3,
 .block-title,
 .team-areas h4 {
   font-family: var(--serif);
@@ -517,6 +515,7 @@ button { font-family: inherit; font-size: inherit; }
 .board-head p { margin: 0; font-size: var(--text-sm); color: var(--slate); }
 .board-switch { display: flex; gap: 18px; }
 .board-switch button {
+  position: relative;
   padding: 6px 0;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -526,6 +525,8 @@ button { font-family: inherit; font-size: inherit; }
   color: var(--slate);
   cursor: pointer;
 }
+/* Taller touch area without moving the underline away from the text */
+.board-switch button::after { content: ""; position: absolute; inset: -6px -4px; }
 .board-switch button:hover { color: var(--navy); }
 .board-switch [aria-pressed="true"] { color: var(--navy); border-bottom-color: var(--navy); }
 
@@ -634,9 +635,10 @@ button { font-family: inherit; font-size: inherit; }
 }
 .works-pct small { margin-left: 4px; font-size: 1.25rem; font-weight: 400; }
 .works-list, .units { list-style: none; margin: 0; padding: 0; }
+.works-list { --icon-gap: 18px; }
 .works-list li {
   display: grid;
-  grid-template-columns: 20px minmax(0, 1fr) auto;
+  grid-template-columns: calc(20px + var(--icon-gap)) minmax(0, 1fr) auto;
   gap: 16px;
   align-items: center;
   padding: 6px 0;
@@ -651,8 +653,6 @@ button { font-family: inherit; font-size: inherit; }
   background: #c9a066;
 }
 .works-list .is-done::before { background: #456b55; }
-.works-list { --icon-gap: 18px; }
-.works-list li { grid-template-columns: calc(20px + var(--icon-gap)) minmax(0, 1fr) auto; }
 .works-list svg { grid-area: 1 / 1; margin-left: var(--icon-gap); color: var(--bronze); }
 
 .tag {
@@ -735,14 +735,14 @@ button { font-family: inherit; font-size: inherit; }
   font-variant-numeric: tabular-nums;
 }
 .person p.person-verify { margin-top: 6px; font-size: var(--text-sm); }
-.person-verify a { color: var(--obsidian); text-decoration: underline; text-underline-offset: 3px; }
+.person-verify a { padding: 12px 0; color: var(--obsidian); text-decoration: underline; text-underline-offset: 3px; }
 .reviews-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .reviews-controls { display: flex; gap: 8px; }
 .reviews-controls button {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--border-strong);
   border-radius: 50%;
   background: transparent;
@@ -828,6 +828,7 @@ button { font-family: inherit; font-size: inherit; }
 .crow svg { color: #d4d4d8; }
 .crow span { font-size: var(--text-sm); color: #a1a1aa; font-weight: 500; }
 .crow p { margin: 0; }
+.crow a { padding: 9px 0; margin: -9px 0; } /* taller touch area, same spacing */
 .crow a:hover { text-decoration: underline; }
 
 .form-cta-card {
@@ -938,7 +939,7 @@ button { font-family: inherit; font-size: inherit; }
   .hero-primary-action .btn, .cta-btn-stack .btn { width: 100%; }
   /* Tabs take the full width in one row and share the spare space */
   .sliding-tabs { display: flex; width: 100%; }
-  .sliding-tab { flex: 1 0 auto; padding: 11px 10px; text-align: center; }
+  .sliding-tab { flex: 1 0 auto; padding: 13px 10px; text-align: center; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 26px; }
   .step { display: grid; grid-template-columns: 30px minmax(0, 1fr); padding: 16px 0; }
   .step-num { grid-row: 1 / span 2; margin: 0; font-size: 1.5rem; line-height: 1; }
@@ -980,7 +981,7 @@ button { font-family: inherit; font-size: inherit; }
     -webkit-backdrop-filter: blur(12px);
     border-top: 1px solid rgba(255, 255, 255, 0.16);
   }
-  .mobile-dock .btn { padding: 11px 8px; font-size: var(--text-sm); white-space: nowrap; }
+  .mobile-dock .btn { padding: 12px 8px; font-size: var(--text-sm); white-space: nowrap; }
 }
 
 /* Smallest phones: the full name must fit without being cut */

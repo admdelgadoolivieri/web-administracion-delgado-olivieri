@@ -69,6 +69,9 @@ export default function SampleReports() {
           <AnimatePresence mode="wait">
             <motion.div
               key={reportId}
+              role="tabpanel"
+              id={`panel-${reportId}`}
+              aria-labelledby={`tab-${reportId}`}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}

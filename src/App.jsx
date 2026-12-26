@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import {
   ArrowUpRight,
@@ -9,6 +9,7 @@ import {
   MapPin,
   Menu,
   MessageCircle,
+  Phone,
   X,
 } from "lucide-react";
 import { LINKS, TEAM_AREAS, TERMS, TESTIMONIALS } from "./data/siteData";
@@ -33,6 +34,7 @@ export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const menuToggle = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -47,6 +49,17 @@ export default function App() {
     const target = document.getElementById(window.location.hash.slice(1));
     if (target) target.scrollIntoView({ behavior: "instant" });
   }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e) => {
+      if (e.key !== "Escape") return;
+      setMobileOpen(false);
+      menuToggle.current.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
 
   const handleCopyForm = async () => {
     try {
@@ -106,8 +119,10 @@ export default function App() {
           </div>
 
           <button
+            ref={menuToggle}
             type="button"
             className="menu-toggle"
+            aria-controls="mobileMenu"
             aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((v) => !v)}
@@ -120,6 +135,7 @@ export default function App() {
           {mobileOpen && (
             <motion.div
               className="mobile-drawer"
+              id="mobileMenu"
               /* Do not animate height here: while it closes, Motion restores the
                  scroll position and cancels the jump to the chosen section. */
               initial={{ opacity: 0, y: -8 }}
@@ -234,8 +250,13 @@ export default function App() {
                   </a>
                 </div>
                 <div className="crow">
+                  <Phone size={17} />
+                  <span>Teléfono</span>
+                  <a href={LINKS.phone}>11 5907-3399</a>
+                </div>
+                <div className="crow">
                   <MessageCircle size={17} />
-                  <span>Tel. / WhatsApp</span>
+                  <span>WhatsApp</span>
                   <a href={LINKS.whatsappRaw} target="_blank" rel="noopener noreferrer">
                     11 5907-3399
                   </a>

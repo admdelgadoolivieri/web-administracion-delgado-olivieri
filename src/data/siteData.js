@@ -7,6 +7,7 @@ export const LINKS = {
   whatsapp:
     "https://wa.me/5491159073399?text=Hola%20Administraci%C3%B3n%20Rafael%20Delgado%20Olivieri%2C%20quisiera%20solicitar%20informaci%C3%B3n%20para%20nuestro%20consorcio.",
   whatsappRaw: "https://wa.me/5491159073399",
+  phone: "tel:+5491159073399",
   email: "mailto:adm.delgadoolivieri@gmail.com",
   maps: "https://www.google.com/maps/search/?api=1&query=Cerrito+146,+Ciudad+Autonoma+de+Buenos+Aires",
   registryCaba: "https://buscador-admin-consorcio.buenosaires.gob.ar/administradores",
