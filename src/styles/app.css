@@ -1287,7 +1287,8 @@ button { font-family: inherit; font-size: inherit; }
   .header-cta { display: none; } /* the bottom dock already carries it */
   .container { padding: 0 18px; }
   .mobile-drawer-inner { padding-inline: 18px; }
-  .sec { padding: 54px 0; }
+  /* El encabezado fijo mide 71 px: sin este margen tapa el título al llegar desde el menú */
+  .sec { padding: 54px 0; scroll-margin-top: 42px; }
   .hero-stage {
     min-height: 88svh;
     align-items: flex-end;
