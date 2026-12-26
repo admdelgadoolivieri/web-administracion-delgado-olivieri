@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "motion/react";
 
-/* Section drawing of the building, one group per entry of ENGINEER_ZONES (same
+/* Section drawing of the building, one group per entry of INSPECTION_ZONES (same
    order). It carries no text on purpose: names live in the zone list, so nothing
    becomes unreadable on a phone. The drawing is aria-hidden because the zone
    list already offers the same choice to keyboard and screen readers. */
@@ -17,7 +17,8 @@ const GROUND = 206;
 const IDLE = "#71717a";
 const ACTIVE = "#ffffff";
 
-/* Height of the inspector marker for each zone, and where its leader starts */
+/* Height of the marker for each zone, and where its leader starts. The drone looks
+   at the outside (first two zones); the engineer, at the inside. */
 const MARKERS = [
   { y: 48, from: 332 },
   { y: 118, from: 364 },
@@ -25,9 +26,10 @@ const MARKERS = [
   { y: 225, from: 364 },
   { y: 267, from: 364 },
 ];
+const DRONE_ZONES = 2;
 
-/* Clickable part of the building; also used by BuildingElevation */
-export function Zone({ active, onSelect, areas, children }) {
+/* Clickable part of the building */
+function Zone({ active, onSelect, areas, children }) {
   return (
     <g className="svg-hit cut-zone" onClick={onSelect} stroke={active ? ACTIVE : IDLE}>
       {areas.map((a) => (
@@ -149,7 +151,7 @@ export default function BuildingSection({ activeIdx, onSelect }) {
         <path d="M324 256 V250 H350" />
       </Zone>
 
-      {/* Inspector marker */}
+      {/* Marker: drone or engineer */}
       <motion.g
         initial={false}
         animate={{ y: marker.y }}
@@ -165,9 +167,20 @@ export default function BuildingSection({ activeIdx, onSelect }) {
           strokeOpacity="0.55"
           strokeDasharray="2 4"
         />
-        <circle cx="413" cy="0" r="13" fill="#ffffff" />
-        <path d="M406.800 1.500 a6.200 6.200 0 0 1 12.400 0 Z" fill="#111214" />
-        <rect x="405.500" y="1.500" width="15" height="2.200" rx="1" fill="#111214" />
+        {activeIdx < DRONE_ZONES ? (
+          <g transform="translate(424 0)" stroke="#ffffff" strokeLinecap="round">
+            <path d="M-14 -1 H14 M-14 -1 V-5 M14 -1 V-5" strokeWidth="1.8" />
+            <path d="M-21 -5.500 H-7 M7 -5.500 H21" strokeWidth="1.4" />
+            <rect x="-7.500" y="-4" width="15" height="7" rx="2.500" fill="#ffffff" />
+            <circle cx="0" cy="5" r="2.600" fill="#16171a" strokeWidth="1.300" />
+          </g>
+        ) : (
+          <g>
+            <circle cx="413" cy="0" r="13" fill="#ffffff" />
+            <path d="M406.800 1.500 a6.200 6.200 0 0 1 12.400 0 Z" fill="#111214" />
+            <rect x="405.500" y="1.500" width="15" height="2.200" rx="1" fill="#111214" />
+          </g>
+        )}
       </motion.g>
     </svg>
   );

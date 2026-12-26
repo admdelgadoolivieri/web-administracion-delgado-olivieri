@@ -9,22 +9,21 @@ import {
   MapPin,
   Menu,
   MessageCircle,
-  Shield,
   X,
 } from "lucide-react";
-import { LINKS, TEAM } from "./data/siteData";
+import { LINKS, TEAM_AREAS, TERMS } from "./data/siteData";
 import { MagneticWrap, Reveal, ScrollProgress } from "./components/MotionPrimitives";
 import ParallaxHero from "./components/ParallaxHero";
-import InspectionTower from "./components/InspectionTower";
+import Inspection from "./components/Inspection";
 import logoImg from "./assets/logo.webp";
 import SampleReports from "./components/SampleReports";
-import { Roadmap, RulesCatalog } from "./components/WorkSchemeAndBeam";
+import { Commitments, HowWeWork } from "./components/Method";
 
 const NAV = [
-  ["#metodologia", "Hoja de ruta"],
-  ["#inspeccion", "Dron e ingeniería"],
+  ["#metodologia", "Cómo trabajamos"],
+  ["#inspeccion", "Revisión"],
   ["#informes", "Informes"],
-  ["#esquema", "Reglas"],
+  ["#esquema", "Compromisos"],
   ["#equipo", "Equipo"],
   ["#contacto", "Contacto"],
 ];
@@ -39,6 +38,13 @@ export default function App() {
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  /* The sections do not exist yet when the browser looks for the #section of a
+     shared link, so the jump is made here once they do. */
+  useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: "instant" });
   }, []);
 
   const handleCopyForm = async () => {
@@ -133,56 +139,27 @@ export default function App() {
       </header>
 
       <main>
-        {/* 3-Plane 2.5D Architectural Parallax Opening Stage */}
         <ParallaxHero />
-
-        {/* The method in four steps, before any detail */}
-        <Roadmap />
-
-        {/* Interactive Unified Inspection Tower (Drone + Structural Report) */}
-        <InspectionTower />
-
-        {/* Sample reports: works, units, accounts and notices, one at a time */}
+        <HowWeWork />
+        <Inspection />
         <SampleReports />
+        <Commitments />
 
-        {/* Editorial 8-Rule Catalog */}
-        <RulesCatalog />
-
-        {/* Team, Profile & Guarantees */}
+        {/* People first, then who backs them and the terms */}
         <section className="sec sec--paper" id="equipo">
           <div className="container">
             <Reveal>
-              <h2>Ingeniería, contabilidad y derecho al servicio de tu consorcio.</h2>
-              <p className="sec-lead">
-                Trabajamos con profesionales matriculados en cada disciplina para respaldar obras,
-                balances, Reglamentos de Copropiedad y gestión laboral. La nómina completa se
-                comparte en cada entrevista y propuesta formal.
-              </p>
+              <h2>Quiénes te van a atender.</h2>
             </Reveal>
 
-            <Reveal delay={0.08} className="swiss-team-grid">
-              {TEAM.map((group) => (
-                <div key={group.area} className="swiss-team-col">
-                  <h3 className="team-area-title">{group.area}</h3>
-                  <ul>
-                    {group.members.map((m) => (
-                      <li key={m}>{m}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </Reveal>
-
-            <Reveal delay={0.12} className="people-grid">
+            <Reveal delay={0.08} className="people-grid">
               <article className="person">
                 <p className="meta-line">Titular de la administración</p>
                 <h3>Rafael Delgado Olivieri</h3>
                 <p className="person-role">Abogado y administrador de consorcios</p>
                 <p>
-                  Formación en <strong>CAPACITARTE (FCE, UBA)</strong> y <strong>CAPHAI</strong>,
-                  con experiencia en estudios jurídicos (2015 a 2017) y co-administración de
-                  consorcios (2018 a 2023), más actualización anual en liquidación de sueldos,
-                  ascensores, impermeabilización, libros obligatorios y derecho laboral.
+                  Se formó en CAPHAI y en Capacitarte (FCE, UBA), y co-administró consorcios entre
+                  2018 y 2023. Hace cursos de actualización todos los años.
                 </p>
                 <ul className="person-ids">
                   <li>RPA CABA N° 17579</li>
@@ -194,33 +171,34 @@ export default function App() {
                 <p className="meta-line">Inspector técnico de la administración</p>
                 <h3>Cristian Pérez</h3>
                 <p>
-                  Supervisión presencial de los trabajos de índole consorcial en las unidades
-                  funcionales y espacios comunes.
+                  Supervisa en persona los trabajos del consorcio en las unidades y en los espacios
+                  comunes.
                 </p>
               </article>
             </Reveal>
 
-            <Reveal delay={0.12} className="guarantees">
-              <h3 className="team-area-title">Condiciones claras y garantías</h3>
-              <ul className="guarantee-list">
-                <li>
-                  <strong>Honorarios CAPHAI (sin IVA adicional):</strong> definidos según tabla oficial por
-                  categoría y unidades, con actualización cuatrimestral transparente.
-                </li>
-                <li>
-                  <strong>Sin cargo adicional:</strong> asistencia a asambleas, mediaciones y
-                  conciliaciones laborales incluida en los honorarios.
-                </li>
-                <li>
-                  <strong>Seguro de Responsabilidad Civil Profesional vigente:</strong> póliza
-                  obligatoria art. 12 Ley 941 CABA emitida por <strong>Federación Patronal Seguros</strong>.
-                </li>
-                <li>
-                  <strong>Referencias comprobables:</strong> contactos de Consejos de Propietarios de
-                  edificios administrados disponibles en cada entrevista. Calificación 5,0 en Google
-                  Maps.
-                </li>
+            <Reveal delay={0.08} className="team-block">
+              <h3 className="block-title">Profesionales que nos acompañan</h3>
+              <ul className="team-areas">
+                {TEAM_AREAS.map((area) => (
+                  <li key={area.title}>
+                    <h4>{area.title}</h4>
+                    <p>{area.desc}</p>
+                  </li>
+                ))}
               </ul>
+            </Reveal>
+
+            <Reveal delay={0.08} className="team-block">
+              <h3 className="block-title">Condiciones</h3>
+              <dl className="terms">
+                {TERMS.map((t) => (
+                  <div key={t.term}>
+                    <dt>{t.term}</dt>
+                    <dd>{t.desc}</dd>
+                  </div>
+                ))}
+              </dl>
             </Reveal>
           </div>
         </section>
@@ -231,8 +209,7 @@ export default function App() {
             <Reveal>
               <h2>Conversemos sobre tu consorcio.</h2>
               <p className="sec-lead">
-                Unificamos toda la comunicación en un número único: atención administrativa de
-                lunes a viernes y guardia exclusiva para emergencias las 24 horas.
+                El mismo número atiende consultas y emergencias, por teléfono o WhatsApp.
               </p>
 
               <div className="contact-rows">
@@ -247,23 +224,18 @@ export default function App() {
                   <MessageCircle size={17} />
                   <span>Tel. / WhatsApp</span>
                   <a href={LINKS.whatsappRaw} target="_blank" rel="noopener noreferrer">
-                    11 5907-3399 (número único)
+                    11 5907-3399
                   </a>
                 </div>
                 <div className="crow">
                   <Clock size={17} />
                   <span>Horarios</span>
-                  <p>Administración: lun. a vie. de 8 a 17 h. Solo emergencias: 24/7.</p>
+                  <p>Lunes a viernes de 8 a 17 h. Emergencias, las 24 horas.</p>
                 </div>
                 <div className="crow">
                   <Mail size={17} />
                   <span>Correo</span>
                   <a href={LINKS.email}>adm.delgadoolivieri@gmail.com</a>
-                </div>
-                <div className="crow">
-                  <Shield size={17} />
-                  <span>Matrículas</span>
-                  <p>RPA CABA N°&nbsp;17579 y RPAC Prov. Bs. As. N°&nbsp;1866</p>
                 </div>
               </div>
             </Reveal>
@@ -278,16 +250,11 @@ export default function App() {
                     height="72"
                     loading="lazy"
                   />
-                  <div>
-                    <p className="meta-line meta-line--light">Formulario oficial de presupuesto</p>
-                    <h3>Pedí tu presupuesto administrativo</h3>
-                  </div>
+                  <h3>Pedí tu presupuesto</h3>
                 </div>
 
                 <p>
-                  Completá el formulario oficial con los datos de tu consorcio para recibir la
-                  propuesta CAPHAI junto al esquema de transparencia, tableros Power BI e informe
-                  técnico con dron sin cargo.
+                  Completá el formulario y te enviamos una propuesta para tu edificio.
                 </p>
 
                 <div className="cta-btn-stack">
@@ -298,7 +265,7 @@ export default function App() {
                     className="btn btn-primary-light"
                     id="openGoogleFormBtn"
                   >
-                    Abrir formulario de presupuesto <ArrowUpRight size={16} />
+                    Abrir el formulario <ArrowUpRight size={16} />
                   </a>
                   <button
                     type="button"
@@ -323,8 +290,8 @@ export default function App() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <span>© 2026 Administración Rafael Delgado Olivieri · RPA CABA 17579 · RPAC PBA 1866</span>
-          <span>Expensas Claras GCBA · Res. DI-2024-1146 · Federación Patronal R.C.</span>
+          <span>© 2026 Administración Rafael Delgado Olivieri</span>
+          <span>RPA CABA N° 17579 · RPAC Prov. Bs. As. N° 1866</span>
         </div>
       </footer>
 

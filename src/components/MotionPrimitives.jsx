@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useScroll, useSpring } from "motion/react";
-import { Plus } from "lucide-react";
+import { motion, useScroll, useSpring } from "motion/react";
 
 /* Motion Primitives inspired: Masked Line Reveal */
 export function MaskedLine({ children, delay = 0 }) {
@@ -33,43 +32,10 @@ export function Reveal({ children, delay = 0, className = "" }) {
   );
 }
 
-/* Magic UI inspired: Number Ticker with Argentine number formatting */
-export function NumberTicker({ value, prefix = "", suffix = "", duration = 1100 }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-20px" });
-  const [display, setDisplay] = useState(0);
-
-  useEffect(() => {
-    if (!inView) return;
-    let frameId;
-    const start = performance.now();
-    const tick = (now) => {
-      const progress = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplay(Math.round(value * eased));
-      if (progress < 1) frameId = requestAnimationFrame(tick);
-    };
-    frameId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frameId);
-  }, [inView, value, duration]);
-
-  const formatted = new Intl.NumberFormat("es-AR").format(Math.abs(display));
-  const sign = value < 0 && display !== 0 ? "-" : "";
-
-  return (
-    <span ref={ref} className="tabular">
-      {sign}
-      {prefix}
-      {formatted}
-      {suffix}
-    </span>
-  );
-}
-
 /* Motion Primitives inspired: Sliding Pill Tabs using spring layoutId.
    Always a single row: if the options do not fit, the row scrolls sideways and
    the active option is brought into view. */
-export function SlidingTabs({ tabs, activeId, onChange, layoutId, variant = "dark" }) {
+export function SlidingTabs({ tabs, activeId, onChange, layoutId }) {
   const listRef = useRef(null);
 
   useEffect(() => {
@@ -87,7 +53,7 @@ export function SlidingTabs({ tabs, activeId, onChange, layoutId, variant = "dar
     <motion.div
       ref={listRef}
       layoutScroll
-      className={`sliding-tabs sliding-tabs--${variant}`}
+      className="sliding-tabs"
       role="tablist"
     >
       {tabs.map((tab) => {
@@ -113,43 +79,6 @@ export function SlidingTabs({ tabs, activeId, onChange, layoutId, variant = "dar
         );
       })}
     </motion.div>
-  );
-}
-
-/* Closed by default: keeps secondary detail one tap away */
-export function Disclosure({ title, children }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="disclosure">
-      <button
-        type="button"
-        className="disclosure-trigger"
-        aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
-      >
-        <span>{title}</span>
-        <motion.span
-          className="disclosure-ico"
-          animate={{ rotate: open ? 45 : 0 }}
-          transition={{ duration: 0.22 }}
-        >
-          <Plus size={17} />
-        </motion.span>
-      </button>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            style={{ overflow: "hidden" }}
-          >
-            <div className="disclosure-body">{children}</div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
   );
 }
 

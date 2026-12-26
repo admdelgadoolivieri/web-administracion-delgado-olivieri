@@ -116,8 +116,9 @@ export default function ParallaxHero() {
           </h1>
 
           <p className="hero-lead">
-            Administración de consorcios en CABA y Provincia de Buenos Aires con relevamiento
-            con dron, informe de ingeniero y tableros Power BI sin costo adicional.
+            Administramos consorcios en CABA y Provincia de Buenos Aires. Al empezar, un ingeniero
+            revisa el edificio, con dron si hace falta. Después, todos los meses, ves en qué se
+            gasta el dinero del consorcio.
           </p>
 
           <div className="hero-primary-action">
