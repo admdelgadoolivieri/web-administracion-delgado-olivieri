@@ -23,6 +23,8 @@ Sitio de presentación de la administración de consorcios de Rafael Delgado Oli
 - **Calificación de Google Maps:** texto fijo en `ParallaxHero.jsx` y en Condiciones (`TERMS`, en `siteData.js`). Si cambia, se actualiza a mano.
 - **Opiniones de Google Maps:** `TESTIMONIALS`, en `siteData.js`. Se copian tal cual y pasan en un carrusel (`Reviews.jsx`), que aparece a partir de tres.
 - **Datos del negocio para Google:** bloque `ld+json` de `index.html`. Si cambian el teléfono, la dirección o el horario, actualizarlos también ahí.
+- **Texto de respaldo si la página no carga:** dentro de `#root`, en `index.html`. Repite el teléfono, el correo, la oficina y el enlace al formulario.
+- **Ícono de la pestaña:** `public/favicon.png`, hecho con el emblema.
 - **Imagen que aparece al compartir el enlace:** `public/og-cover.jpg`.
 
 ## Datos de muestra
