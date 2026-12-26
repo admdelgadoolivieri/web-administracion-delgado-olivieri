@@ -11,13 +11,14 @@ import {
   MessageCircle,
   X,
 } from "lucide-react";
-import { LINKS, REVIEW_THEMES, TEAM_AREAS, TERMS, TESTIMONIALS } from "./data/siteData";
+import { LINKS, TEAM_AREAS, TERMS, TESTIMONIALS } from "./data/siteData";
 import { MagneticWrap, Reveal, ScrollProgress } from "./components/MotionPrimitives";
 import ParallaxHero from "./components/ParallaxHero";
 import Inspection from "./components/Inspection";
 import logoImg from "./assets/logo.webp";
 import SampleReports from "./components/SampleReports";
 import { Commitments, HowWeWork } from "./components/Method";
+import Reviews from "./components/Reviews";
 
 const NAV = [
   ["#metodologia", "Cómo trabajamos"],
@@ -212,28 +213,11 @@ export default function App() {
               </dl>
             </Reveal>
 
-            <Reveal delay={0.08} className="team-block">
-              <h3 className="block-title">Qué destacan en Google Maps</h3>
-              <ul className="team-areas">
-                {REVIEW_THEMES.map((r) => (
-                  <li key={r.title}>
-                    <h4>{r.title}</h4>
-                    <p>{r.desc}</p>
-                  </li>
-                ))}
-              </ul>
-              {TESTIMONIALS.length > 0 && (
-                <div className="testimonials">
-                  {TESTIMONIALS.map((t) => (
-                    <figure key={t.author}>
-                      <blockquote>{t.text}</blockquote>
-                      <figcaption>{t.author}</figcaption>
-                    </figure>
-                  ))}
-                </div>
-              )}
-              <p className="review-note">Resumen de las opiniones publicadas en Google Maps.</p>
-            </Reveal>
+            {TESTIMONIALS.length >= 3 && (
+              <Reveal delay={0.08} className="team-block">
+                <Reviews />
+              </Reveal>
+            )}
           </div>
         </section>
 

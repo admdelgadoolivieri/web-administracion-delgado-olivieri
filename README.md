@@ -21,7 +21,7 @@ Sitio de presentación de la administración de consorcios de Rafael Delgado Oli
 - **Menú:** `NAV`, en `src/App.jsx`. Es el mismo para escritorio y celular.
 - **Colores y tamaños de letra:** variables al comienzo de `src/styles/app.css`. Los colores de los informes (azul, rojo, ocre, verde y bronce) se usan solo ahí.
 - **Calificación de Google Maps:** texto fijo en `ParallaxHero.jsx` y en Condiciones (`TERMS`, en `siteData.js`). Si cambia, se actualiza a mano.
-- **Opiniones de Google Maps:** el resumen está en `REVIEW_THEMES` y las citas textuales, si se suman, en `TESTIMONIALS` (`siteData.js`).
+- **Opiniones de Google Maps:** `TESTIMONIALS`, en `siteData.js`. Se copian tal cual y pasan en un carrusel (`Reviews.jsx`), que aparece a partir de tres.
 - **Datos del negocio para Google:** bloque `ld+json` de `index.html`. Si cambian el teléfono, la dirección o el horario, actualizarlos también ahí.
 - **Imagen que aparece al compartir el enlace:** `public/og-cover.jpg`.
 

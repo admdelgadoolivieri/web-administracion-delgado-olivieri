@@ -11,7 +11,7 @@
   --white: #ffffff;
   --ink: #111214;
   --muted: #52525b;
-  --bronze: #96642a; /* from the seal; only in the works report */
+  --bronze: #96642a; /* from the seal; only in the works report and the review stars */
   --border: rgba(17, 18, 20, 0.11);
   --border-strong: rgba(17, 18, 20, 0.24);
   --border-light: rgba(255, 255, 255, 0.14);
@@ -736,18 +736,51 @@ button { font-family: inherit; font-size: inherit; }
 }
 .person p.person-verify { margin-top: 6px; font-size: var(--text-sm); }
 .person-verify a { color: var(--obsidian); text-decoration: underline; text-underline-offset: 3px; }
-.testimonials {
-  margin-top: 18px;
+.reviews-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.reviews-controls { display: flex; gap: 8px; }
+.reviews-controls button {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  gap: 28px 40px;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--obsidian);
+  cursor: pointer;
 }
-.review-note { margin: 18px 0 0; font-size: var(--text-sm); color: var(--muted); }
-.testimonials figure { margin: 0; }
-.testimonials blockquote { margin: 0; font-family: var(--serif); font-size: 1.125rem; line-height: 1.55; }
-.testimonials blockquote::before { content: "“"; }
-.testimonials blockquote::after { content: "”"; }
-.testimonials figcaption { margin-top: 10px; font-size: var(--text-sm); font-weight: 600; color: var(--muted); }
+.reviews-controls button:hover { background: #ffffff; border-color: var(--obsidian); }
+.reviews {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.reviews::-webkit-scrollbar { display: none; }
+.reviews li {
+  flex: 0 0 calc((100% - 20px) / 2);
+  scroll-snap-align: start;
+  padding: 22px 24px 24px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+}
+.review-author { display: flex; align-items: center; gap: 12px; margin: 0; font-weight: 600; }
+.review-initial {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--obsidian);
+  color: #ffffff;
+  font-size: var(--text-sm);
+}
+.review-stars { margin: 12px 0 6px; letter-spacing: 0.1em; line-height: 1; color: var(--bronze); }
+.reviews blockquote { margin: 0; color: var(--ink); }
 .team-block { margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--border-strong); }
 .team-areas {
   list-style: none;
@@ -874,6 +907,7 @@ button { font-family: inherit; font-size: inherit; }
 
 @media (max-width: 900px) {
   .people-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .reviews li { flex-basis: 100%; padding: 18px 18px 20px; }
   .team-areas { grid-template-columns: minmax(0, 1fr); }
   .board-blocks { grid-template-columns: minmax(0, 1fr); }
   .units li { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 18px; }
