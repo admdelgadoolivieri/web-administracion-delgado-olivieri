@@ -7,11 +7,11 @@ Sitio de presentación de la administración de consorcios de Rafael Delgado Oli
 | Orden | Sección | Archivo |
 |---|---|---|
 | 1 | Inicio | `src/components/ParallaxHero.jsx` |
-| 2 | Hoja de ruta en cuatro fases | `Roadmap`, en `src/components/WorkSchemeAndBeam.jsx` |
-| 3 | Dron e ingeniería | `src/components/InspectionTower.jsx`, con los dibujos `BuildingElevation.jsx` (exterior) y `BuildingSection.jsx` (corte) |
-| 4 | Informes de muestra: Obras, Unidades, Cuentas y Avisos | `src/components/SampleReports.jsx`, con los paneles de `WorkPlanDossier.jsx` y `ExecutiveDashboard.jsx` |
-| 5 | Ocho reglas | `RulesCatalog`, en `src/components/WorkSchemeAndBeam.jsx` |
-| 6 | Equipo, titular y garantías | `src/App.jsx` |
+| 2 | Cómo trabajamos, en cuatro pasos | `HowWeWork`, en `src/components/Method.jsx` |
+| 3 | Qué revisamos en el edificio | `src/components/Inspection.jsx`, con el dibujo `BuildingSection.jsx` |
+| 4 | Informes de muestra: Cuentas, Obras y Unidades | `src/components/SampleReports.jsx`, con los tableros de `Boards.jsx` |
+| 5 | Seis compromisos | `Commitments`, en `src/components/Method.jsx` |
+| 6 | Equipo, profesionales y condiciones | `src/App.jsx` |
 | 7 | Contacto y formulario | `src/App.jsx` |
 
 ## Dónde se cambia cada cosa
@@ -19,13 +19,13 @@ Sitio de presentación de la administración de consorcios de Rafael Delgado Oli
 - **Textos, listas y cifras de muestra:** `src/data/siteData.js`.
 - **Enlaces** (formulario, WhatsApp, correo, mapa): `LINKS`, en `src/data/siteData.js`.
 - **Menú:** `NAV`, en `src/App.jsx`. Es el mismo para escritorio y celular.
-- **Colores y tamaños de letra:** variables al comienzo de `src/styles/app.css`. El verde, el rojo y el azul se usan solo en estados e importes.
-- **Calificación de Google Maps:** texto fijo en `ParallaxHero.jsx` y en Garantías (`App.jsx`). Si cambia, se actualiza a mano.
+- **Colores y tamaños de letra:** variables al comienzo de `src/styles/app.css`. Los colores de los informes (azul, rojo, ocre, verde y bronce) se usan solo ahí.
+- **Calificación de Google Maps:** texto fijo en `ParallaxHero.jsx` y en Condiciones (`TERMS`, en `siteData.js`). Si cambia, se actualiza a mano.
 - **Imagen que aparece al compartir el enlace:** `public/og-cover.jpg`.
 
 ## Datos de muestra
 
-Los planes de obra, las unidades, los avisos y las cifras que se ven en el sitio son **ficticios** y sirven para mostrar el formato de los reportes. No deben cargarse datos de consorcios, propietarios ni proveedores reales: este repositorio es público.
+Los tableros de cuentas, las obras y las unidades que se ven en el sitio son **ficticios**. Copian el formato de los informes que entrega la administración (tablero mensual, evolución histórica y estado del plan de trabajo): si ese formato cambia, hay que actualizar `Boards.jsx`. Los saldos y los porcentajes se calculan solos a partir de `ACCOUNTS_SAMPLE`. No deben cargarse datos de consorcios, propietarios ni proveedores reales: este repositorio es público.
 
 ## Uso en la computadora
 
