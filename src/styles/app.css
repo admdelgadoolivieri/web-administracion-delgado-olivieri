@@ -742,6 +742,7 @@ button { font-family: inherit; font-size: inherit; }
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 28px 40px;
 }
+.review-note { margin: 18px 0 0; font-size: var(--text-sm); color: var(--muted); }
 .testimonials figure { margin: 0; }
 .testimonials blockquote { margin: 0; font-family: var(--serif); font-size: 1.125rem; line-height: 1.55; }
 .testimonials blockquote::before { content: "“"; }

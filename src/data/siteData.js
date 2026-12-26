@@ -173,6 +173,23 @@ export const TERMS = [
   },
 ];
 
-/* Reseñas reales de Google Maps, copiadas tal cual: { text, author }. Si se acorta
-   una, marcar el corte con […]. Mientras la lista esté vacía, el bloque no aparece. */
+/* Resumen de lo que más se repite en las opiniones de Google Maps (diciembre de 2026).
+   No son citas: no ponerlo entre comillas ni atribuirlo a una persona. */
+export const REVIEW_THEMES = [
+  {
+    title: "Respuesta rápida",
+    desc: "Es lo que más se repite: contestamos siempre y estamos cuando nos necesitan.",
+  },
+  {
+    title: "Problemas viejos, resueltos",
+    desc: "Varios vecinos cuentan que se arreglaron cosas que llevaban años pendientes.",
+  },
+  {
+    title: "Orden y prioridades",
+    desc: "Valoran que haya un plan de trabajo, de lo más urgente a lo menos urgente.",
+  },
+];
+
+/* Reseñas textuales, copiadas tal cual: { text, author }. Si se acorta una, marcar
+   el corte con […]. Mientras la lista esté vacía, no aparece ninguna. */
 export const TESTIMONIALS = [];

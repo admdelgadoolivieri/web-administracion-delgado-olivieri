@@ -11,7 +11,7 @@ import {
   MessageCircle,
   X,
 } from "lucide-react";
-import { LINKS, TEAM_AREAS, TERMS, TESTIMONIALS } from "./data/siteData";
+import { LINKS, REVIEW_THEMES, TEAM_AREAS, TERMS, TESTIMONIALS } from "./data/siteData";
 import { MagneticWrap, Reveal, ScrollProgress } from "./components/MotionPrimitives";
 import ParallaxHero from "./components/ParallaxHero";
 import Inspection from "./components/Inspection";
@@ -212,9 +212,17 @@ export default function App() {
               </dl>
             </Reveal>
 
-            {TESTIMONIALS.length > 0 && (
-              <Reveal delay={0.08} className="team-block">
-                <h3 className="block-title">Qué dicen en Google Maps</h3>
+            <Reveal delay={0.08} className="team-block">
+              <h3 className="block-title">Qué destacan en Google Maps</h3>
+              <ul className="team-areas">
+                {REVIEW_THEMES.map((r) => (
+                  <li key={r.title}>
+                    <h4>{r.title}</h4>
+                    <p>{r.desc}</p>
+                  </li>
+                ))}
+              </ul>
+              {TESTIMONIALS.length > 0 && (
                 <div className="testimonials">
                   {TESTIMONIALS.map((t) => (
                     <figure key={t.author}>
@@ -223,8 +231,9 @@ export default function App() {
                     </figure>
                   ))}
                 </div>
-              </Reveal>
-            )}
+              )}
+              <p className="review-note">Resumen de las opiniones publicadas en Google Maps.</p>
+            </Reveal>
           </div>
         </section>
 
