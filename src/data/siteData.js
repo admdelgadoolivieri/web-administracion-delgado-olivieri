@@ -183,6 +183,21 @@ export const TESTIMONIALS = [
     text: "Es la mejor administración que tuve en todos mis años de consorcista e integrante de consejos de administración en diferentes edificios. Expeditivo, honesto, responde todo siempre, organizado y responsable. Integro dos consorcios con esta administración y todos los vecinos están absolutamente conformes con el.",
   },
   {
+    author: "Diego Fernandez",
+    year: 2026,
+    text: "Excelente administración. […] Rafael y equipo ordenaron y solucionaron muchos problemas. Siempre muy claro y educado. Buena organización y disponibilidad.",
+  },
+  {
+    author: "María Celia Valloire",
+    year: 2025,
+    text: "Excelente administración!! Todas las administraciones anteriores fueron un problema. Rafael y su equipo de trabajo se encargaron de solucionar muchos temas que venían pendientes desde hace muchisimos años. […] Además logró generar el consenso necesario entre los copropietarios para realizar importantes mejoras, lo cual no es tarea fácil. Recomendadísimo!!",
+  },
+  {
+    author: "Eugenia Passerini",
+    year: 2026,
+    text: "Lo recomiendo 100%. Su gestión es clara y efectiva y mantiene contacto directo con los propietarios.",
+  },
+  {
     author: "Guillermina Providenti",
     year: 2025,
     text: "Empezó hace poco como administrador en el edificio, y en este escaso tiempo hizo más que todas las administraciones anteriores juntas. Proactivo, idóneo y dedicado. Supervisa personalmente los trabajos o hace el seguimiento necesario para confirmar que haya quedado bien. Responde super rápido a las consultas. Es muy detallista y responsable. Lo super recomiendo!",
