@@ -69,7 +69,7 @@ export default function App() {
             <img src={logoImg} alt="" width="40" height="40" className="brand-logo" />
             <span className="brand-copy">
               <span className="brand-name">Rafael Delgado Olivieri</span>{" "}
-              <span className="brand-sub">RPA CABA 17579 · RPAC PBA 1866</span>
+              <span className="brand-sub">RPA CABA N° 17579</span>
             </span>
           </a>
 
@@ -164,16 +164,11 @@ export default function App() {
                 </p>
                 <ul className="person-ids">
                   <li>RPA CABA N° 17579</li>
-                  <li>RPAC Prov. Bs. As. N° 1866</li>
                 </ul>
                 <p className="person-verify">
-                  Comprobalas en los registros oficiales de{" "}
+                  Comprobala en el{" "}
                   <a href={LINKS.registryCaba} target="_blank" rel="noopener noreferrer">
-                    la Ciudad
-                  </a>{" "}
-                  y de{" "}
-                  <a href={LINKS.registryPba} target="_blank" rel="noopener noreferrer">
-                    la Provincia
+                    registro oficial de la Ciudad
                   </a>
                   .
                 </p>
@@ -314,7 +309,7 @@ export default function App() {
       <footer className="site-footer">
         <div className="container footer-inner">
           <span>© 2026 Administración Rafael Delgado Olivieri</span>
-          <span>RPA CABA N° 17579 · RPAC Prov. Bs. As. N° 1866</span>
+          <span>RPA CABA N° 17579</span>
         </div>
       </footer>
 

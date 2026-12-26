@@ -1,6 +1,6 @@
 # Web institucional — Administración Rafael Delgado Olivieri
 
-Sitio de presentación de la administración de consorcios de Rafael Delgado Olivieri (CABA y Provincia de Buenos Aires · RPA CABA N° 17579 · RPAC Prov. Bs. As. N° 1866). Es una sola página, pensada para Consejos de Propietarios que evalúan pedir un presupuesto. No es un portal para propietarios ni guarda datos: el presupuesto se pide en un formulario de Google.
+Sitio de presentación de la administración de consorcios de Rafael Delgado Olivieri (Ciudad de Buenos Aires · RPA CABA N° 17579). Es una sola página, pensada para Consejos de Propietarios que evalúan pedir un presupuesto. No es un portal para propietarios ni guarda datos: el presupuesto se pide en un formulario de Google.
 
 ## Secciones
 

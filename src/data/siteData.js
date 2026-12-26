@@ -10,7 +10,6 @@ export const LINKS = {
   email: "mailto:adm.delgadoolivieri@gmail.com",
   maps: "https://www.google.com/maps/search/?api=1&query=Cerrito+146,+Ciudad+Autonoma+de+Buenos+Aires",
   registryCaba: "https://buscador-admin-consorcio.buenosaires.gob.ar/administradores",
-  registryPba: "https://dppj-ui.mjus.gba.gob.ar/dppj-cn-ui/p/adm-consorcios",
 };
 
 export const STEPS = [
