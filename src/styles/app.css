@@ -734,6 +734,19 @@ button { font-family: inherit; font-size: inherit; }
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
+.person p.person-verify { margin-top: 6px; font-size: var(--text-sm); }
+.person-verify a { color: var(--obsidian); text-decoration: underline; text-underline-offset: 3px; }
+.testimonials {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 28px 40px;
+}
+.testimonials figure { margin: 0; }
+.testimonials blockquote { margin: 0; font-family: var(--serif); font-size: 1.125rem; line-height: 1.55; }
+.testimonials blockquote::before { content: "“"; }
+.testimonials blockquote::after { content: "”"; }
+.testimonials figcaption { margin-top: 10px; font-size: var(--text-sm); font-weight: 600; color: var(--muted); }
 .team-block { margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--border-strong); }
 .team-areas {
   list-style: none;

@@ -11,7 +11,7 @@ import {
   MessageCircle,
   X,
 } from "lucide-react";
-import { LINKS, TEAM_AREAS, TERMS } from "./data/siteData";
+import { LINKS, TEAM_AREAS, TERMS, TESTIMONIALS } from "./data/siteData";
 import { MagneticWrap, Reveal, ScrollProgress } from "./components/MotionPrimitives";
 import ParallaxHero from "./components/ParallaxHero";
 import Inspection from "./components/Inspection";
@@ -165,6 +165,17 @@ export default function App() {
                   <li>RPA CABA N° 17579</li>
                   <li>RPAC Prov. Bs. As. N° 1866</li>
                 </ul>
+                <p className="person-verify">
+                  Comprobalas en los registros oficiales de{" "}
+                  <a href={LINKS.registryCaba} target="_blank" rel="noopener noreferrer">
+                    la Ciudad
+                  </a>{" "}
+                  y de{" "}
+                  <a href={LINKS.registryPba} target="_blank" rel="noopener noreferrer">
+                    la Provincia
+                  </a>
+                  .
+                </p>
               </article>
 
               <article className="person">
@@ -200,6 +211,20 @@ export default function App() {
                 ))}
               </dl>
             </Reveal>
+
+            {TESTIMONIALS.length > 0 && (
+              <Reveal delay={0.08} className="team-block">
+                <h3 className="block-title">Qué dicen en Google Maps</h3>
+                <div className="testimonials">
+                  {TESTIMONIALS.map((t) => (
+                    <figure key={t.author}>
+                      <blockquote>{t.text}</blockquote>
+                      <figcaption>{t.author}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </Reveal>
+            )}
           </div>
         </section>
 
@@ -254,7 +279,12 @@ export default function App() {
                 </div>
 
                 <p>
-                  Completá el formulario y te enviamos una propuesta para tu edificio.
+                  Completá el formulario y te enviamos una propuesta para tu edificio. Son unas doce
+                  preguntas cortas.
+                </p>
+                <p>
+                  Tené a mano la cantidad de unidades y de ascensores, y si hay encargado, cocheras,
+                  caldera, amenities o juicios en curso.
                 </p>
 
                 <div className="cta-btn-stack">

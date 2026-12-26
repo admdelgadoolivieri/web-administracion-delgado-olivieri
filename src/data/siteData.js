@@ -9,6 +9,8 @@ export const LINKS = {
   whatsappRaw: "https://wa.me/5491159073399",
   email: "mailto:adm.delgadoolivieri@gmail.com",
   maps: "https://www.google.com/maps/search/?api=1&query=Cerrito+146,+Ciudad+Autonoma+de+Buenos+Aires",
+  registryCaba: "https://buscador-admin-consorcio.buenosaires.gob.ar/administradores",
+  registryPba: "https://dppj-ui.mjus.gba.gob.ar/dppj-cn-ui/p/adm-consorcios",
 };
 
 export const STEPS = [
@@ -170,3 +172,7 @@ export const TERMS = [
     desc: "Te pasamos contactos de Consejos de edificios que administramos. Calificación 5,0 en Google Maps.",
   },
 ];
+
+/* Reseñas reales de Google Maps, copiadas tal cual: { text, author }. Si se acorta
+   una, marcar el corte con […]. Mientras la lista esté vacía, el bloque no aparece. */
+export const TESTIMONIALS = [];
