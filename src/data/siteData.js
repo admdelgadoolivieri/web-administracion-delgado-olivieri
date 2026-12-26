@@ -174,6 +174,27 @@ export const TERMS = [
 ];
 
 /* Opiniones reales de Google Maps para el carrusel, copiadas tal cual:
-   { author, text }. Si se acorta una, marcar el corte con […]. Hacen falta al menos
+   { author, year, text }. Si se acorta una, marcar el corte con […]. Hacen falta al menos
    tres; con menos, el carrusel no aparece. */
-export const TESTIMONIALS = [];
+export const TESTIMONIALS = [
+  {
+    author: "Graciela Berniell",
+    year: 2025,
+    text: "Es la mejor administración que tuve en todos mis años de consorcista e integrante de consejos de administración en diferentes edificios. Expeditivo, honesto, responde todo siempre, organizado y responsable. Integro dos consorcios con esta administración y todos los vecinos están absolutamente conformes con el.",
+  },
+  {
+    author: "Guillermina Providenti",
+    year: 2025,
+    text: "Empezó hace poco como administrador en el edificio, y en este escaso tiempo hizo más que todas las administraciones anteriores juntas. Proactivo, idóneo y dedicado. Supervisa personalmente los trabajos o hace el seguimiento necesario para confirmar que haya quedado bien. Responde super rápido a las consultas. Es muy detallista y responsable. Lo super recomiendo!",
+  },
+  {
+    author: "Maria Paola Barbara",
+    year: 2025,
+    text: "Cambiamos hace pocos meses a esta Administración y rápidamente notamos la diferencia […]. Muy eficiente y claro en lo que respecta a las reuniones de consorcio, solicitud de presupuestos y contratación para arreglos necesarios, evaluación del estado del edificio para organizar prioridades, etc. […] Muy prolijo en relación a los libros contables […].",
+  },
+  {
+    author: "Maria Spina",
+    year: 2025,
+    text: "Excelente administración. Respuestas rápidas y eficientes a todas las consultas. Dio resultados a temas que por años no se resolvían. Estuvo atento a todos los requerimientos y necesidades de los vecinos. Trabajo muy profesional. Quisiera que continuara administrando el edificio.",
+  },
+];

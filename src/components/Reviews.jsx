@@ -79,8 +79,11 @@ export default function Reviews() {
               </span>
               {t.author}
             </p>
-            <p className="review-stars" role="img" aria-label="5 de 5 estrellas">
-              ★★★★★
+            <p className="review-meta">
+              <span className="review-stars" role="img" aria-label="5 de 5 estrellas">
+                ★★★★★
+              </span>
+              {t.year}
             </p>
             <blockquote>{t.text}</blockquote>
           </li>
