@@ -175,8 +175,8 @@ export default function App() {
                 <h3>Rafael Delgado Olivieri</h3>
                 <p className="person-role">Abogado y administrador de consorcios</p>
                 <p>
-                  Se formó en CAPHAI y en Capacitarte (FCE, UBA), y co-administró consorcios entre
-                  2018 y 2023. Hace cursos de actualización todos los años.
+                  Se formó en CAPHAI y en Capacitarte (FCE, UBA), y trabaja en administración de
+                  consorcios desde 2018. Hace cursos de actualización todos los años.
                 </p>
                 <ul className="person-ids">
                   <li>RPA CABA N° 17579</li>
