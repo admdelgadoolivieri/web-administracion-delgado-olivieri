@@ -20,6 +20,7 @@ import logoImg from "./assets/logo.webp";
 import SampleReports from "./components/SampleReports";
 import { Commitments, HowWeWork } from "./components/Method";
 import Reviews from "./components/Reviews";
+import { track } from "./track";
 
 const NAV = [
   ["#metodologia", "Cómo trabajamos"],
@@ -62,6 +63,7 @@ export default function App() {
   }, [mobileOpen]);
 
   const handleCopyForm = async () => {
+    track("clic_copiar_enlace", "contacto");
     try {
       await navigator.clipboard.writeText(LINKS.googleForm);
       setCopied(true);
@@ -100,6 +102,7 @@ export default function App() {
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-outline-light btn-sm header-wa"
+              onClick={() => track("clic_whatsapp", "encabezado")}
               aria-label="WhatsApp 11 5907-3399"
             >
               <MessageCircle size={16} />
@@ -112,6 +115,7 @@ export default function App() {
                 rel="noopener noreferrer"
                 className="btn btn-primary-light btn-sm"
                 id="headerQuoteBtn"
+                onClick={() => track("clic_presupuesto", "encabezado")}
               >
                 Pedí tu presupuesto <ArrowUpRight size={15} />
               </a>
@@ -252,12 +256,19 @@ export default function App() {
                 <div className="crow">
                   <Phone size={17} />
                   <span>Teléfono</span>
-                  <a href={LINKS.phone}>11 5907-3399</a>
+                  <a href={LINKS.phone} onClick={() => track("clic_telefono", "contacto")}>
+                    11 5907-3399
+                  </a>
                 </div>
                 <div className="crow">
                   <MessageCircle size={17} />
                   <span>WhatsApp</span>
-                  <a href={LINKS.whatsappRaw} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={LINKS.whatsappRaw}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => track("clic_whatsapp", "contacto")}
+                  >
                     11 5907-3399
                   </a>
                 </div>
@@ -303,6 +314,7 @@ export default function App() {
                     rel="noopener noreferrer"
                     className="btn btn-primary-light"
                     id="openGoogleFormBtn"
+                    onClick={() => track("clic_presupuesto", "contacto")}
                   >
                     Abrir el formulario <ArrowUpRight size={16} />
                   </a>
@@ -341,6 +353,7 @@ export default function App() {
           target="_blank"
           rel="noopener noreferrer"
           className="btn btn-primary-light"
+          onClick={() => track("clic_presupuesto", "barra_movil")}
         >
           Pedí tu presupuesto
         </a>
@@ -349,6 +362,7 @@ export default function App() {
           target="_blank"
           rel="noopener noreferrer"
           className="btn btn-outline-light"
+          onClick={() => track("clic_whatsapp", "barra_movil")}
         >
           WhatsApp
         </a>

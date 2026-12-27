@@ -49,4 +49,15 @@ Cada cambio que llega a la rama `main` se publica solo en GitHub Pages (`.github
 
 ## Tecnología
 
-React 19, Vite 6, Motion para las animaciones y Lucide para los íconos. Sin cookies, analítica ni servicios externos.
+React 19, Vite 6, Motion para las animaciones y Lucide para los íconos.
+
+El único servicio externo es **Google Analytics 4**, con `gtag.js` directo en `index.html` (ID `G-GRYEXCBLD6`, sin Google Tag Manager). Usa cookies propias (`_ga`) para contar visitas. Mide solo en `delgadoolivieri.com.ar`: las copias locales no suman.
+
+Además de las visitas, registra estos clics (`src/track.js`), con el parámetro `ubicacion`:
+
+| Evento | Botón | `ubicacion` |
+|---|---|---|
+| `clic_presupuesto` | Pedí tu presupuesto / Abrir el formulario | `portada`, `encabezado`, `contacto`, `barra_movil` |
+| `clic_whatsapp` | WhatsApp | `encabezado`, `contacto`, `barra_movil` |
+| `clic_telefono` | Teléfono | `contacto` |
+| `clic_copiar_enlace` | Copiar enlace para el Consejo | `contacto` |

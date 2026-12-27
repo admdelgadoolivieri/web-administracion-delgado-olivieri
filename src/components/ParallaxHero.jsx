@@ -6,6 +6,7 @@ import zMidImg from "../assets/hero-z-mid.webp";
 import zNearImg from "../assets/hero-z-near.webp";
 import { LINKS } from "../data/siteData";
 import { MagneticWrap, MaskedLine } from "./MotionPrimitives";
+import { track } from "../track";
 
 export default function ParallaxHero() {
   const sectionRef = useRef(null);
@@ -128,6 +129,7 @@ export default function ParallaxHero() {
                 rel="noopener noreferrer"
                 className="btn btn-primary-light"
                 id="heroQuoteBtn"
+                onClick={() => track("clic_presupuesto", "portada")}
               >
                 Pedí tu presupuesto <ArrowUpRight size={16} />
               </a>
