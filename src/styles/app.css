@@ -872,6 +872,7 @@ button { font-family: inherit; font-size: inherit; }
   align-items: center;
   gap: 10px 24px;
 }
+.footer-inner p { flex-basis: 100%; margin: 0; }
 
 /* Mobile sticky dock. From 641px up, WhatsApp lives in the fixed header: always at
    hand and never on top of the content. */

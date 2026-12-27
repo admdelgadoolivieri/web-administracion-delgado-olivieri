@@ -51,7 +51,7 @@ Cada cambio que llega a la rama `main` se publica solo en GitHub Pages (`.github
 
 React 19, Vite 6, Motion para las animaciones y Lucide para los íconos.
 
-El único servicio externo es **Google Analytics 4**, con `gtag.js` directo en `index.html` (ID `G-GRYEXCBLD6`, sin Google Tag Manager). Usa cookies propias (`_ga`) para contar visitas. Mide solo en `delgadoolivieri.com.ar`: las copias locales no suman.
+El único servicio externo es **Google Analytics 4**, con `gtag.js` directo en `index.html` (ID `G-GRYEXCBLD6`, sin Google Tag Manager). Usa cookies propias (`_ga`) para contar visitas. Mide solo en `delgadoolivieri.com.ar`: las copias locales no suman. El pie de la página lo avisa: si se saca Analytics, hay que sacar también esa línea.
 
 Además de las visitas, registra estos clics (`src/track.js`), con el parámetro `ubicacion`:
 
