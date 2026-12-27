@@ -341,7 +341,7 @@ export default function App() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <span>© 2026 Administración Rafael Delgado Olivieri</span>
+          <span>© {new Date().getFullYear()} Administración Rafael Delgado Olivieri</span>
           <span>RPA CABA N° 17579</span>
           <p>
             Este sitio utiliza Google Analytics para obtener estadísticas de visitas. No accede a

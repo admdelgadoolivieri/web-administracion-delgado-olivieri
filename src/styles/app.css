@@ -920,7 +920,7 @@ button { font-family: inherit; font-size: inherit; }
 }
 
 @media (max-width: 640px) {
-  body { padding-bottom: 72px; }
+  .site-footer { padding-bottom: 108px; } /* room for the bottom dock, in the footer's own color */
   .header-cta { display: none; } /* the bottom dock already carries it */
   .container { padding: 0 18px; }
   .mobile-drawer-inner { padding-inline: 18px; }
