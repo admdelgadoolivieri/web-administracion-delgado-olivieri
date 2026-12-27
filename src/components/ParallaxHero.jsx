@@ -116,9 +116,8 @@ export default function ParallaxHero() {
           </h1>
 
           <p className="hero-lead">
-            Administramos consorcios en la Ciudad de Buenos Aires. Al empezar, un ingeniero revisa
-            el edificio, con dron si hace falta. Después, todos los meses, ves en qué se gasta el
-            dinero del consorcio.
+            Administración de consorcios en la Ciudad de Buenos Aires, con revisión técnica inicial,
+            rendición de cuentas mensual y supervisión presencial de los trabajos.
           </p>
 
           <div className="hero-primary-action">
