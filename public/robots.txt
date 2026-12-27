@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://delgadoolivieri.com.ar/sitemap.xml
